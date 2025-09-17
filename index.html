@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermAI - Advanced Skin Lesion Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-microscope"></i> DermAI</h1>
+            <p>Advanced Skin Lesion Analysis with AI Technology</p>
+        </header>
+
+        <div class="content">
+            <div class="grid-container">
+                <div class="col input-col">
+                    <div class="col-header">
+                        <i class="fas fa-upload"></i>
+                        <h3>Provide Image</h3>
+                    </div>
+                    <div class="upload-section">
+                        <input type="file" id="imageUpload" accept="image/*">
+                        <label for="imageUpload" class="upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span class="upload-label-text">Upload or Drag & Drop</span>
+                            <span class="upload-label-subtext">JPG, PNG or JPEG format</span>
+                        </label>
+                    </div>
+                    <div class="divider"><span class="divider-text">OR</span></div>
+                    <div class="webcam-section">
+                        <div class="webcam-preview">
+                            <video id="webcam" autoplay playsinline style="display:none;"></video>
+                            <div id="guideContainer" class="guide-container" style="display:none;">
+                                <div id="distanceGuide" class="distance-guide"></div>
+                                <div id="feedbackPanel" class="feedback-panel">
+                                    <div>Focus: <span id="focusFeedback" class="feedback-bad">Poor</span></div>
+                                    <div>Lighting: <span id="lightingFeedback" class="feedback-bad">Poor</span></div>
+                                </div>
+                            </div>
+                            <div id="webcamPlaceholder" class="placeholder-text">
+                                <i class="fas fa-camera" style="font-size: 2rem; margin-bottom: 12px;"></i>
+                                <p>Smart Camera will appear here</p>
+                            </div>
+                        </div>
+                        <div class="webcam-controls">
+                            <button id="webcamButton" class="btn btn-primary"><i class="fas fa-video"></i> Start Smart Camera</button>
+                            <button id="captureButton" class="btn btn-secondary" style="display:none;"><i class="fas fa-camera"></i> Capture</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col output-col">
+                    <div class="col-header">
+                        <i class="fas fa-diagnoses"></i>
+                        <h3>Analysis Results</h3>
+                    </div>
+                    <div class="image-preview-container">
+                        <img id="imagePreview" class="image-preview" alt="Image Preview"/>
+                        <div id="imagePlaceholder" class="placeholder-text">
+                            <i class="fas fa-image" style="font-size: 2rem; margin-bottom: 12px;"></i>
+                            <p>Image preview will appear here</p>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button id="predictButton" class="btn btn-primary" style="width: 100%;" disabled><i class="fas fa-search"></i> Analyze Image</button>
+                        <button id="resetButton" class="btn btn-outline" style="display:none;"><i class="fas fa-undo"></i> Reset</button>
+                    </div>
+                    <div id="loader" class="loader-container">
+                        <div class="loader"></div>
+                        <p class="loader-text">Analyzing image...</p>
+                    </div>
+                    <div id="resultSection" class="result-section">
+                        <div class="result-item">
+                            <span class="result-label"><i class="fas fa-tag"></i> Top Predicted Condition</span>
+                            <span id="predictionResult" class="result-value">---</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label"><i class="fas fa-chart-line"></i> Confidence Level</span>
+                            <span id="confidenceResult" class="result-value">---</span>
+                            <div class="confidence-meter"><div id="confidenceFill" class="confidence-fill"></div></div>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label"><i class="fas fa-info-circle"></i> Description</span>
+                            <span id="descriptionResult" class="result-value">---</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label"><i class="fas fa-chart-bar"></i> Differential Diagnosis</span>
+                            <div class="chart-container">
+                                <canvas id="predictionChart"></canvas>
+                            </div>
+                        </div>
+                        <div id="abcdeResults" class="abcde-section">
+                            </div>
+                    </div>
+                    <button id="saveReportButton" class="btn btn-outline" style="width: 100%; display:none; margin-top: 16px;">
+                        <i class="fas fa-file-pdf"></i> Save Report as PDF
+                    </button>
+                </div>
+            </div>
+            <div class="disclaimer">
+                <p><strong><i class="fas fa-exclamation-triangle"></i> Important Disclaimer:</strong> This tool is for educational purposes only.</p>
+            </div>
+        </div>
+    </div>
+    <canvas id="canvas" style="display:none;"></canvas>
+    <script src="script.js"></script>
+</body>
+</html>
